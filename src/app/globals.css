@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — extracted from the Claude Design source
+   ("Dry Creek Liquors - Homepage 1a.dc.html"). Every hex in that file maps to
+   exactly one token below; nothing here is invented. If the design changes,
+   change it here rather than in components.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces, darkest to lightest */
+  --color-ink-deep: #0e0c0a; /* html background behind the 1440px shell */
+  --color-ink: #141110; /* announcement bar, hero, arrivals band, footer */
+  --color-ink-warm: #1a140f; /* recipes + events band */
+  --color-card: #1e1814; /* arrival cards */
+  --color-card-warm: #241d16; /* cocktail card, event rows */
+  --color-cream: #f7f1e3; /* light sections, and text on dark */
+  --color-paper: #ffffff; /* input + rewards pill */
+
+  /* Accent */
+  --color-gold: #e8c877; /* primary accent, CTAs, eyebrows on dark */
+  --color-gold-hi: #f7dda0; /* link hover */
+  --color-gold-deep: #8a6d1d; /* eyebrows on cream */
+  --color-gold-edge: #6b5c3a; /* outline button border */
+
+  /* Text */
+  --color-espresso: #221a10; /* body text on cream */
+  --color-sand: #c9bfa9; /* body text on dark */
+  --color-sand-dim: #a08f6a; /* meta text on dark */
+  --color-sand-warm: #e6dcc6; /* body text in warm cards */
+  --color-mud: #5c5040; /* secondary text on cream */
+  --color-mud-dim: #8a7d63; /* placeholder + fine print */
+  --color-oat: #cbbf9e; /* input border on cream */
+
+  /* Type — the three families the design uses, each with one job */
+  --font-display: var(--font-anton), ui-sans-serif, sans-serif;
+  --font-ui: var(--font-oswald), ui-sans-serif, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* The design is a fixed 1440px comp; that becomes the shell's max width.
+     Must be --container-*, not --spacing-*: in Tailwind v4 `max-w-shell`
+     resolves against the container namespace, and a --spacing-shell token
+     silently drops the utility from the stylesheet altogether. */
+  --container-shell: 1440px;
+}
+
+html {
+  background: var(--color-ink-deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Everything below is scoped to `.site`.
+
+   The Sanity Studio is mounted in this same app at /studio and ships its own
+   complete design system. Unscoped `a`, `body`, and :focus-visible rules would
+   bleed into it and make the CMS look broken, so the public site's chrome opts
+   in via a wrapper class instead of being global.
+--------------------------------------------------------------------------- */
+.site {
+  font-family: var(--font-body);
+  color: var(--color-espresso);
+}
+
+.site a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+.site a:hover {
+  color: var(--color-gold-hi);
+}
+
+/* ---------------------------------------------------------------------------
+   Shared primitives. These exist because the design repeats them verbatim
+   across sections — an eyebrow appears 7 times, a display heading 6 times.
+--------------------------------------------------------------------------- */
+@utility eyebrow {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+}
+
+/* Uppercase UI chrome: nav items, buttons, "SEE ALL →" links. */
+@utility chrome {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Visible focus ring for keyboard users — the design has none, and shipping
+   without one would fail WCAG 2.4.7. Gold reads on both the cream and ink
+   surfaces, so a single ring color works everywhere. */
+.site :where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
